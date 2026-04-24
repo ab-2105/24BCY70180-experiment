@@ -1,0 +1,72 @@
+:root {
+    --primary: #4ae3b5; 
+    --bg-overlay: rgba(15, 23, 42, 0.7);
+    --card-bg: rgba(30, 41, 59, 0.85); /* Dark translucent box */
+    --text: #f8fafc;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.bg-image-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.html-bg-image { width: 100%; height: 100%; object-fit: cover; filter: brightness(40%); transition: 0.5s; }
+
+.container { width: 90%; max-width: 800px; text-align: center; }
+
+/* Fixed the disappearing background box */
+.content-box {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+section { display: none; }
+section.active { display: block; animation: fadeIn 0.5s ease; }
+
+/* Notepad Styles */
+.notepad {
+    background: #fdfdfd;
+    color: #333;
+    border-radius: 8px;
+    position: relative;
+    padding: 30px;
+    text-align: left;
+    box-shadow: 5px 10px 20px rgba(0,0,0,0.3);
+    background-image: linear-gradient(#e1e1e1 1px, transparent 1px);
+    background-size: 100% 30px;
+}
+
+.notepad-content { padding-left: 20px; }
+
+.pledge-section {
+    margin-top: 30px;
+    padding: 15px;
+    border: 2px solid #555;
+    background: #fff;
+}
+
+#sig-canvas {
+    background: white;
+    border: 1px solid #000;
+    cursor: crosshair;
+    margin-top: 10px;
+}
+
+/* Form Styles */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+input, select { padding: 12px; border-radius: 5px; border: 1px solid #444; background: #1e293b; color: white; }
+button { background: var(--primary); color: #000; padding: 12px 30px; border-radius: 25px; border: none; font-weight: bold; cursor: pointer; }
+.secondary { background: transparent; color: white; border: 1px solid white; margin-top: 20px; }
+.clear-btn { background: #ff4444; color: white; padding: 5px 15px; font-size: 12px; margin-top: 5px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
